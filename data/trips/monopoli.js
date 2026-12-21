@@ -270,6 +270,7 @@ registerTrip('monopoli', {
         ],
         magnetDays: ['2026-10-02', '2026-10-05', '2026-10-06'],
         checkoutVideoDate: '2026-10-06',
+        checkoutDayLabel: 'dzień 7',
         startTabTitle: 'Start (30 września)',
         siestaNote: 'Sjesta w Apulii: <b>13:00 - 17:00</b>. Sklepy i restauracje mogą być zamknięte.',
         planZonesNote: '<b>Różne dni = różne miejsca.</b> Pogoda przy każdym dniu jest lokalna. <b>Mapa w Bazie</b> ma strefy m.in. Monopoli, Polignano, Alberobello, Bari, Ostuni — przełącz nad mapą.',

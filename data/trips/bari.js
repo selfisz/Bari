@@ -225,6 +225,7 @@ registerTrip('bari', {
                 { src: 'assets/polisa-uniqa-2.png', alt: 'Polisa UNIQA — strona 2' }
             ]
         },
+        checkoutDayLabel: 'dzień 6',
         features: { aptBus: true, falAlert: true, muvt: true }
     }
 });

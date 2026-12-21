@@ -451,7 +451,7 @@
 
             <div id="checkout-video-alert" class="hidden bg-red-50 border-2 border-red-400 text-red-800 p-3 rounded-xl mb-4 text-sm font-bold flex items-start gap-2">
                 <i class="fa-solid fa-video text-red-500 text-lg mt-0.5"></i>
-                <span><b>KAUCJA!</b> Nagraj wideo apartamentu przy check-outcie (dzień 6). Bez tego strata kaucji!</span>
+                <span id="checkout-video-alert-text"><b>KAUCJA!</b> Nagraj wideo apartamentu przy check-outcie (dzień 6). Bez tego strata kaucji!</span>
             </div>
 
             <div class="bg-slate-100 border border-slate-200 rounded-xl p-3 mb-4 text-xs text-slate-700 leading-snug">
@@ -607,6 +607,7 @@
                     <i id="section-transport-links-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
                 </button>
                 <div id="section-transport-links-body" class="hidden px-4 pb-4 border-t border-slate-100">
+                <div id="transport-extra-links" class="hidden grid grid-cols-1 gap-2 mt-4"></div>
                 <div class="grid grid-cols-1 gap-2 mb-4 mt-4">
                     <a href="https://www.trenitalia.com/" target="_blank" class="flex items-center gap-3 bg-slate-50 border border-slate-200 p-3 rounded-lg hover:bg-slate-100 active:scale-95 transition-transform">
                         <div class="bg-red-100 text-red-600 w-10 h-10 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-train"></i></div>
@@ -633,7 +634,7 @@
 
                 <div class="bg-yellow-50 border border-yellow-200 p-3 rounded-xl">
                     <p class="text-xs font-bold text-yellow-800 uppercase mb-2"><i class="fa-solid fa-triangle-exclamation"></i> Złote Zasady Kasowania</p>
-                    <ul class="text-[10px] text-yellow-900 space-y-2 ml-4 list-disc marker:text-yellow-500">
+                    <ul id="transport-ticket-rules" class="text-[10px] text-yellow-900 space-y-2 ml-4 list-disc marker:text-yellow-500">
                         <li><b>Bilet z Lotniska (Automat):</b> Skanujesz kod QR na bramkach żeby wejść. NIE trzeba kasować w maszynce.</li>
                         <li><b>Trenitalia (Bilet Papierowy):</b> Zawsze kasuj w zielonej/żółtej maszynce PRZED wejściem na peron!</li>
                         <li><b>Trenitalia (Aplikacja/WWW):</b> Musisz kliknąć przycisk "Check-in" w telefonie zanim pociąg ruszy!</li>
@@ -1273,14 +1274,21 @@
             'mb3i1', 'mb3i2', 'mb3i3', 'mb3i4', 'mb3i5'
         ]);
 
+        const KATANIA_LEGACY_BAG_SEED_IDS = new Set([
+            'kb1i1', 'kb1i2', 'kb1i3', 'kb1i4', 'kb1i5', 'kb1i6', 'kb1i7', 'kb1i8', 'kb1i9'
+        ]);
+
         function ensureBagLayoutVersion() {
             const target = (TRIP.seed && TRIP.seed.bagLayoutVersion) || 0;
-            if (!target || TRIP.def.id !== 'monopoli') return false;
+            const legacyIds = TRIP.id === 'monopoli'
+                ? MONOPOLI_LEGACY_BAG_SEED_IDS
+                : (TRIP.id === 'katania' ? KATANIA_LEGACY_BAG_SEED_IDS : null);
+            if (!target || !legacyIds) return false;
             if (!state.bagLayoutVersion) state.bagLayoutVersion = 0;
             if (state.bagLayoutVersion >= target) return false;
             if (state.bagsData) {
                 state.bagsData.forEach(bag => {
-                    bag.items = (bag.items || []).filter(i => !MONOPOLI_LEGACY_BAG_SEED_IDS.has(i.id));
+                    bag.items = (bag.items || []).filter(i => !legacyIds.has(i.id));
                 });
             }
             state.bagLayoutVersion = target;
@@ -2935,6 +2943,11 @@
             if (!el) return;
             const isCheckoutDay = todayISO() === TRIP.checkoutVideoDate;
             const isReturn = state.isReturnMode;
+            const text = document.getElementById('checkout-video-alert-text');
+            if (text) {
+                const day = TRIP.checkoutDayLabel || 'dzień wyjazdu';
+                text.innerHTML = '<b>KAUCJA!</b> Nagraj wideo apartamentu przy check-outcie (' + day + '). Bez tego strata kaucji!';
+            }
             el.classList.toggle('hidden', TRIP_ARCHIVED || !(isCheckoutDay || isReturn));
         }
 
@@ -3086,7 +3099,7 @@
                     ${inpostStepHtml(0, status.step, 'fa-box', 'Nadanie z Polski', inpostDay(cfg.sendFrom) + '–' + inpostDay(cfg.sendBy), 'Do Włoch jedzie ' + escapeHtml(cfg.transit) + '. Nadana później może nie zdążyć przed przylotem.')}
                     ${inpostStepHtml(1, status.step, 'fa-truck', 'W drodze', cfg.arrivalWindow, 'Powiadomienie o gotowości do odbioru przyjdzie SMS-em i mailem.')}
                     ${inpostStepHtml(2, status.step, 'fa-box-open', 'Odbiór w ' + (cfg.pickupCity || 'Monopoli'), cfg.pickupUntil ? 'do ' + cfg.pickupUntil : 'od ' + inpostDay(cfg.pickupFrom), (cfg.holdDays ? '<b>Paczka czeka ' + cfg.holdDays + ' dni</b> od SMS-a o odbiorze (InPost), potem wraca do nadawcy.' : '<b>Termin odbioru jest w mailu InPost.</b> Po nim paczka wraca do nadawcy.') + (cfg.holdNote ? ' ' + escapeHtml(cfg.holdNote) : ''))}
-                    ${inpostStepHtml(3, status.step, 'fa-rotate-left', 'Wysyłka powrotna', cfg.returnDate ? inpostDay(cfg.returnDate) + ' rano' : 'do potwierdzenia', cfg.returnPending ? escapeHtml(cfg.returnPending) : escapeHtml(point.returnHint || 'Zaraz po check-oucie — nadaj rano.') + ' Do Polski wraca ' + escapeHtml(cfg.returnArrival) + ' (' + escapeHtml(cfg.transit) + ').')}
+                    ${inpostStepHtml(3, status.step, 'fa-rotate-left', 'Wysyłka powrotna', cfg.returnWhen || (cfg.returnDate ? inpostDay(cfg.returnDate) + ' rano' : 'do potwierdzenia'), cfg.returnPending ? escapeHtml(cfg.returnPending) : escapeHtml(point.returnHint || 'Zaraz po check-oucie — nadaj rano.') + (cfg.returnArrival ? ' Do Polski wraca ' + escapeHtml(cfg.returnArrival) + (cfg.returnTransit ? ' (' + escapeHtml(cfg.returnTransit) + ')' : ' (' + escapeHtml(cfg.transit) + ')') + '.' : ''))}
                 </div>
 
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3">
@@ -5035,6 +5048,27 @@
         }
 
         /* --- TEKSTY ZALEŻNE OD WYJAZDU --- */
+        function renderTripTransportLinks() {
+            const box = document.getElementById('transport-extra-links');
+            if (!box) return;
+            const links = TRIP.transportLinks || [];
+            box.classList.toggle('hidden', links.length === 0);
+            box.innerHTML = links.map(link => `
+                <a href="${escapeHtml(link.href)}" target="_blank" rel="noopener" class="flex items-center gap-3 bg-slate-50 border border-slate-200 p-3 rounded-lg hover:bg-slate-100 active:scale-95 transition-transform">
+                    <div class="bg-blue-100 text-blue-600 w-10 h-10 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid ${escapeHtml(link.icon || 'fa-link')}"></i></div>
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${escapeHtml(link.title)}</p>
+                        <p class="text-[10px] text-slate-500">${escapeHtml(link.note || '')}</p>
+                    </div>
+                </a>`).join('');
+        }
+
+        function renderTripTicketRules() {
+            const list = document.getElementById('transport-ticket-rules');
+            if (!list || !TRIP.ticketRules) return;
+            list.innerHTML = TRIP.ticketRules.map(rule => '<li>' + rule + '</li>').join('');
+        }
+
         function applyTripChrome() {
             const setText = (id, value) => {
                 const el = document.getElementById(id);
@@ -5084,6 +5118,8 @@
             setHidden('transport-fal-alert', !TRIP.features.falAlert);
             setHidden('transport-muvt-card', !TRIP.features.muvt);
             setHidden('apt-bus-panel', !TRIP.features.aptBus);
+            renderTripTransportLinks();
+            renderTripTicketRules();
 
             if (TRIP_ARCHIVED) {
                 setHidden('magnet-alert', true);
