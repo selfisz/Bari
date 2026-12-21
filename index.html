@@ -885,7 +885,7 @@
                     <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 shadow-sm overflow-hidden">
                         <button type="button" onclick="toggleSectionPanel('awaria-polisa')" class="w-full p-3 flex items-center justify-between text-left active:bg-emerald-100/60 transition-colors">
                             <div class="min-w-0">
-                                <p class="text-[10px] uppercase text-emerald-700 font-bold"><i class="fa-solid fa-shield-heart"></i> Polisa UNIQA</p>
+                                <p class="text-[10px] uppercase text-emerald-700 font-bold"><i class="fa-solid fa-shield-heart"></i> <span id="insurance-policy-title">Polisa</span></p>
                                 <p class="font-mono font-bold text-sm text-slate-800 break-all" id="awaria_polisa">—</p>
                             </div>
                             <i id="section-awaria-polisa-chevron" class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-200 shrink-0 ml-2"></i>
@@ -1347,6 +1347,10 @@
             const defaultCode = TRIP.inpost.point && TRIP.inpost.point.code;
             if (state.inpost.pointCode === 'ITMON156755D' && defaultCode && defaultCode !== 'ITMON156755D') {
                 state.inpost.pointCode = '';
+                changed = true;
+            }
+            if (!state.inpost.trackingOut && TRIP.inpost.defaultTrackingOut) {
+                state.inpost.trackingOut = TRIP.inpost.defaultTrackingOut;
                 changed = true;
             }
             return changed;
@@ -2801,10 +2805,14 @@
                 ? `<p class="text-[10px] text-emerald-800 mt-2 mb-2 leading-snug">${escapeHtml(TRIP.insuranceNote)}</p>`
                 : '';
 
+            const titleEl = document.getElementById('insurance-policy-title');
+            if (titleEl) titleEl.textContent = 'Polisa ' + (ins.shortProvider || ins.provider || '');
+
             const helpPhone = ins.helpPhone || '';
+            const helpLabel = ins.helpLabel || ((ins.shortProvider || ins.provider || 'Ubezpieczyciel') + ' Pomoc 24h');
             const phonesHtml = `
                 ${helpPhone ? `<a href="tel:${helpPhone}" class="block w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-bold text-center mb-2 active:scale-95 shadow-sm">
-                    <i class="fa-solid fa-phone"></i> UNIQA Pomoc 24h: ${escapeHtml(ins.helpPhoneLabel || helpPhone)}
+                    <i class="fa-solid fa-phone"></i> ${escapeHtml(helpLabel)}: ${escapeHtml(ins.helpPhoneLabel || helpPhone)}
                 </a>` : ''}
                 ${ins.smsPhone ? `<a href="sms:${ins.smsPhone}" class="block w-full bg-white border border-emerald-300 text-emerald-800 py-2 rounded-xl text-xs font-bold text-center mb-3 active:scale-95">
                     <i class="fa-solid fa-comment-sms"></i> SMS: ${escapeHtml(ins.smsLabel || ins.smsPhone)}
@@ -3019,6 +3027,7 @@
             }
             if (today <= cfg.sendBy) return { label: 'Nadaj teraz!', cls: 'bg-red-100 text-red-700', step: 0 };
             if (today < cfg.pickupFrom) return { label: 'Paczka w drodze', cls: 'bg-blue-100 text-blue-700', step: 1 };
+            if (cfg.pickupUntilDate && today > cfg.pickupUntilDate) return { label: 'Termin odbioru minął', cls: 'bg-red-100 text-red-700', step: 2 };
             if (today < cfg.returnDate) return { label: 'Do odbioru', cls: 'bg-green-100 text-green-700', step: 2 };
             if (today === cfg.returnDate) return { label: 'Dziś wysyłka powrotna', cls: 'bg-red-100 text-red-700', step: 3 };
             return { label: 'Po wyjeździe', cls: 'bg-slate-100 text-slate-600', step: 4 };
@@ -3076,8 +3085,8 @@
                 <div class="mb-4">
                     ${inpostStepHtml(0, status.step, 'fa-box', 'Nadanie z Polski', inpostDay(cfg.sendFrom) + '–' + inpostDay(cfg.sendBy), 'Do Włoch jedzie ' + escapeHtml(cfg.transit) + '. Nadana później może nie zdążyć przed przylotem.')}
                     ${inpostStepHtml(1, status.step, 'fa-truck', 'W drodze', cfg.arrivalWindow, 'Powiadomienie o gotowości do odbioru przyjdzie SMS-em i mailem.')}
-                    ${inpostStepHtml(2, status.step, 'fa-box-open', 'Odbiór w Monopoli', 'od ' + inpostDay(cfg.pickupFrom), '<b>Paczka czeka ' + cfg.holdDays + ' dni</b> od SMS-a o odbiorze (InPost), potem wraca do nadawcy.' + (cfg.holdNote ? ' ' + escapeHtml(cfg.holdNote) : ''))}
-                    ${inpostStepHtml(3, status.step, 'fa-rotate-left', 'Wysyłka powrotna', inpostDay(cfg.returnDate) + ' rano', escapeHtml(point.returnHint || 'Zaraz po check-oucie — nadaj rano.') + ' Do Polski wraca ' + escapeHtml(cfg.returnArrival) + ' (' + escapeHtml(cfg.transit) + ').')}
+                    ${inpostStepHtml(2, status.step, 'fa-box-open', 'Odbiór w ' + (cfg.pickupCity || 'Monopoli'), cfg.pickupUntil ? 'do ' + cfg.pickupUntil : 'od ' + inpostDay(cfg.pickupFrom), (cfg.holdDays ? '<b>Paczka czeka ' + cfg.holdDays + ' dni</b> od SMS-a o odbiorze (InPost), potem wraca do nadawcy.' : '<b>Termin odbioru jest w mailu InPost.</b> Po nim paczka wraca do nadawcy.') + (cfg.holdNote ? ' ' + escapeHtml(cfg.holdNote) : ''))}
+                    ${inpostStepHtml(3, status.step, 'fa-rotate-left', 'Wysyłka powrotna', cfg.returnDate ? inpostDay(cfg.returnDate) + ' rano' : 'do potwierdzenia', cfg.returnPending ? escapeHtml(cfg.returnPending) : escapeHtml(point.returnHint || 'Zaraz po check-oucie — nadaj rano.') + ' Do Polski wraca ' + escapeHtml(cfg.returnArrival) + ' (' + escapeHtml(cfg.transit) + ').')}
                 </div>
 
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3">
@@ -3095,8 +3104,8 @@
                 </div>
 
                 <div class="space-y-2 mb-3">
-                    ${inpostTrackingRow('trackingOut', 'Przesyłka tam (Polska → Monopoli)')}
-                    ${inpostTrackingRow('trackingBack', 'Przesyłka powrotna (Monopoli → Polska)')}
+                    ${inpostTrackingRow('trackingOut', cfg.trackingOutLabel || 'Przesyłka tam (Polska → Monopoli)')}
+                    ${inpostTrackingRow('trackingBack', cfg.trackingBackLabel || 'Przesyłka powrotna (Monopoli → Polska)')}
                 </div>
 
                 <div class="bg-red-50 border border-red-200 rounded-xl p-3 mb-3">
