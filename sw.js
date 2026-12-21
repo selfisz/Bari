@@ -1,4 +1,4 @@
-const CACHE = 'bari-autopilot-v34';
+const CACHE = 'bari-autopilot-v35';
 const CDN_CACHE = 'bari-autopilot-cdn-v2';
 
 const BASE = (() => {
@@ -18,6 +18,8 @@ const SHELL = [
   BASE + 'assets/polisa-uniqa-2.png',
   BASE + 'assets/polisa-uniqa-monopoli-1.jpg',
   BASE + 'assets/polisa-uniqa-monopoli-2.jpg',
+  BASE + 'assets/polisa-axa-katania-1.jpg',
+  BASE + 'assets/polisa-axa-katania-2.jpg',
   BASE + 'assets/ekuz-karty.png',
   BASE + 'assets/apt-bus-schedules.js',
   BASE + 'data/trips.js',

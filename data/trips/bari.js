@@ -207,6 +207,8 @@ registerTrip('bari', {
         insuranceNote: '10.06–16.06.2026 · Europa · wariant Podstawowy · 77 PLN',
         insurance: {
             provider: 'UNIQA (kupione przez Mubi)',
+            shortProvider: 'UNIQA',
+            helpLabel: 'UNIQA Pomoc 24h',
             policyNumber: 'MUBI/03627396',
             helpPhone: '+48225999185',
             helpPhoneLabel: '+48 22 599 91 85',

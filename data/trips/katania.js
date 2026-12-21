@@ -8,13 +8,15 @@ const KATANIA_SEED = {
     splitExpenses: [],
     removedBagSeedIds: [],
     startBari: [
-        {id: 'ks1', text: '<b>Lot tam: FR2726 · śr. 23.12 · 07:10 Kraków → 09:40 Katania</b> (2 godz. 30 min). Rezerwacja <b>B5MZJA</b>.', checked: false},
-        {id: 'ks2', text: '<b>Lot powrotny: FR2727 · pt. 01.01 · 10:05 Katania → 12:35 Kraków</b>.', checked: false},
+        {id: 'ks0', text: '📦 <b>Walizka już czeka w Katanii.</b> Automat <b>ITCAT037695F</b>, Piazza Risorgimento, stacja ENI, czynny całą dobę. Odbiór <b>najpóźniej w środę 30.12 o 09:27</b> — potem paczka wraca do nadawcy. Kod i QR są w mailu InPost, nie w tej apce. Numer przesyłki jest w panelu InPost w zakładce Bagaże.', checked: false},
+        {id: 'ks1', text: '<b>Lot tam: FR2726 · śr. 23.12 · 07:10 Kraków → 09:40 Katania</b> (2 godz. 30 min). Rezerwacja <b>B5MZJA</b>. Miejsca: Dawid <b>26E</b>, Gosia <b>26F</b>. Kolejka bez pierwszeństwa, wejście <b>tylnymi drzwiami</b>. Bramki zamykają się <b>06:40</b>.', checked: false},
+        {id: 'ks2', text: '<b>Lot powrotny: FR2727 · pt. 01.01 · 10:05 Katania → 12:35 Kraków</b>. Te same miejsca: Dawid <b>26E</b>, Gosia <b>26F</b>, tylne drzwi. Bramki zamykają się <b>09:35</b>.', checked: false},
         {id: 'ks3', text: '⚠️ <b>CHECK-IN Ryanair</b> — otwiera się <b>22.12 o 07:10</b> (24h przed). Boarding passy na telefon! <a href="https://www.ryanair.com/" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-1 bg-yellow-400 text-slate-900 px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-plane"></i> Ryanair</a>', checked: false},
         {id: 'ks4', text: '<b>04:30 wyjazd na lotnisko</b> (Uber/taxi) — na miejscu ok. 05:00. <b>Bramki zamykają się 06:40!</b> Zimą doliczcie czas na odladzanie i korki.', checked: false},
-        {id: 'ks5', text: 'Dokumenty: dowód/paszport, EKUZ, polisa. Powerbank i płyny 100ml do <b>podręcznego</b>.', checked: false},
-        {id: 'ks6', text: 'Po wylądowaniu (09:40): <b>Alibus</b> sprzed starego terminala → <b>Catania Centrale w 15 min</b>. Bilet <b>4€</b> u kierowcy (gotówka lub karta), ważny 90 min też na inne linie AMT.', checked: false},
-        {id: 'ks7', text: '⚠️ <b>Check-in dopiero 16:00–22:00</b>, a w mieście jesteście ok. 10:30. Napisz gospodarzowi o wcześniejsze podrzucenie bagaży albo znajdź przechowalnię przy Catania Centrale.', checked: false},
+        {id: 'ks5', text: 'Dokumenty: dowód/paszport, EKUZ, polisa <b>AXA 4585328846</b>. Pomoc 24h: <b>+48 22 575 97 28</b>. Powerbank i płyny 100ml do <b>podręcznego</b>.', checked: false},
+        {id: 'ks6', text: 'Po wylądowaniu (09:40): <b>Alibus</b> z przystanku przed starym terminalem (Terminal A). Bilet <b>4€</b> w apce <b>AMTS Smart Ticketing</b> — „Biglietto Alibus + linee urbane 90 minuti”. Skasuj go przy kasowniku od razu po wejściu. Każda osoba potrzebuje własnego biletu. <b>23.12 zwykłe autobusy są darmowe, Alibus nie.</b> Wysiądźcie na <b>Piazza Stesicoro</b>.', checked: false},
+        {id: 'ks6b', text: '🎫 Na cały wyjazd potrzeba <b>4 biletów Alibus</b>: Ty i Gosia, tam i z powrotem. Bilet z apki trzeba wykorzystać w ciągu <b>15 dni od zakupu</b>. Jeden bilet działa 90 minut od skasowania, więc na powrót 1.01 kupcie nowe.', checked: false},
+        {id: 'ks7', text: '⚠️ <b>Check-in dopiero 16:00–22:00</b>, a w mieście jesteście ok. 10:30. Najpierw odbierzcie walizkę na Piazza Risorgimento, potem Duomo i zakupy. Napisz gospodarzowi o godzinie przyjazdu. Instrukcje meldunku są w apce Booking.', checked: false},
         {id: 'ks8', text: '🎄 <b>Zakupy zrób 23 i 24 grudnia.</b> 25 i 26 grudnia sklepy i większość lokali są zamknięte, 1 stycznia też.', checked: false},
         {id: 'ks9', text: '🥂 <b>Sylwester:</b> zarezerwuj kolację (cenone) z wyprzedzeniem — w Katanii restauracje 31.12 działają tylko na rezerwacje i stałe menu.', checked: false},
         {id: 'ks10', text: '🚕 <b>Powrót 1 stycznia:</b> check-out do 10:00, a samolot startuje 10:05 — musicie wyjść ok. <b>06:45</b>. Zamów transport na lotnisko dzień wcześniej.', checked: false}
@@ -62,14 +64,15 @@ const KATANIA_SEED = {
             id: 'kt1', date: 'Dzień 1 (23.12) - Przylot 09:40, Katania, check-in 16:00',
             items: [
                 {id: 'kt1i0', text: '<b>04:30</b> — wyjazd z domu na lotnisko w Krakowie. <b>Bramki zamykają się 06:40!</b> Grudzień = odladzanie, wyjedź z zapasem.', checked: false},
-                {id: 'kt1ryanair', text: '⚠️ <b>CHECK-IN Ryanair</b> zrobiony? Boarding passy w telefonie (lot FR2726, rezerwacja B5MZJA). <a href="https://www.ryanair.com/" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-1 bg-yellow-400 text-slate-900 px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-plane"></i> Ryanair</a>', checked: false, checkin: true},
-                {id: 'kt1i1', text: '<b>07:10 → 09:40 — lot FR2726 Kraków → Katania</b> (2 godz. 30 min).', checked: false},
-                {id: 'kt1i2', text: '<b>Alibus</b> do centrum: przystanek <b>przed starym terminalem</b> (nie przy krawężniku nowego!). Bilet <b>4€</b> u kierowcy — gotówka lub karta. Do <b>Catania Centrale 15 min</b>, kursy co ~20 min.', checked: false},
-                {id: 'kt1i3', text: '⏳ <b>Check-in dopiero 16:00–22:00</b>, a jesteście w mieście ok. 10:30. Napisz gospodarzowi rano o wcześniejsze zostawienie bagaży albo skorzystaj z przechowalni przy Catania Centrale.', checked: false},
+                {id: 'kt1ryanair', text: '⚠️ <b>CHECK-IN Ryanair</b> zrobiony? Boarding passy w telefonie (lot FR2726, rezerwacja B5MZJA). Dawid <b>26E</b>, Gosia <b>26F</b>, wejście tylnymi drzwiami. <a href="https://www.ryanair.com/" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-1 bg-yellow-400 text-slate-900 px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-plane"></i> Ryanair</a>', checked: false, checkin: true},
+                {id: 'kt1i1', text: '<b>07:10 → 09:40 — lot FR2726 Kraków → Katania</b> (2 godz. 30 min). Miejsca 26E i 26F.', checked: false},
+                {id: 'kt1i2', text: '<b>Alibus</b> do centrum: przystanek <b>przed starym terminalem</b> (Terminal A). Bilet <b>4€</b> w apce <b>AMTS Smart Ticketing</b>. Status „Da validare” znaczy, że bilet jest kupiony, ale nieskasowany — <b>skasuj go przy kasowniku zaraz po wejściu</b>. Wysiądźcie na <b>Piazza Stesicoro</b>, ok. 10 min pieszo od apartamentu. 23.12 zwykłe autobusy są darmowe, Alibus zostaje płatny. <button type="button" onclick="event.stopPropagation();focusMapPoi(\'kat-stesicoro\')" class="inline-block mt-1 bg-slate-700 text-white px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-map"></i> Stesicoro</button>', checked: false},
+                {id: 'kt1inpost', text: '📦 <b>Odbierz walizkę</b> z automatu <b>ITCAT037695F</b>, Piazza Risorgimento, stacja ENI. Czynny całą dobę. Z Piazza Stesicoro ok. 20 min pieszo albo taxi. Zeskanuj QR albo wpisz PIN z maila InPost. <b>Termin: środa 30.12, 09:27.</b> <a href="https://maps.google.com/?q=Piazza+Risorgimento,+95122+Catania" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-1 bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-location-arrow"></i> Nawiguj</a> <button type="button" onclick="event.stopPropagation();focusMapPoi(\'kat-inpost\')" class="inline-block mt-1 bg-slate-700 text-white px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-map"></i> Pinezka</button>', checked: false},
+                {id: 'kt1i3', text: '⏳ <b>Check-in dopiero 16:00–22:00</b>. Z walizką nie chodźcie pół dnia po mieście: po odbiorze zostawcie ją u gospodarza, jeśli się zgodzi, albo w przechowalni. Do 16:00 Duomo, arancino i zakupy.', checked: false},
                 {id: 'kt1i4', text: 'Pierwszy posiłek: <b>arancino</b> i <b>cipollina</b> w barze na Via Etnea — sycylijskie śniadanie na stojąco.', checked: false},
                 {id: 'kt1siesta', text: '13:00–16:30 — <b>SJESTA</b>: część sklepów i lokali zamknięta. Zaplanuj lunch przed 13:00 albo po 16:30.', checked: false, siesta: true},
                 {id: 'kt1i5', text: '<b>Piazza del Duomo</b>, fontanna <b>u Liotru</b> (słoń z lawy) i katedra św. Agaty — 10 min pieszo od apartamentu.', checked: false},
-                {id: 'kt1i6', text: '🎄 <b>ZAKUPY DZIŚ I JUTRO!</b> 25 i 26 grudnia wszystko zamknięte. Woda, śniadania, kolacja wigilijna, zapasy na dwa dni świąt.', checked: false},
+                {id: 'kt1i6', text: '🎄 <b>ZAKUPY DZIŚ I JUTRO!</b> 25 i 26 grudnia wszystko zamknięte. Woda, śniadania, kolacja wigilijna, zapasy na dwa dni świąt. Najbliższy większy sklep: <b>Lidl, Corso Sicilia 64</b>, przy Piazza Stesicoro. <button type="button" onclick="event.stopPropagation();focusMapPoi(\'kat-lidl\')" class="inline-block mt-1 bg-slate-700 text-white px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-map"></i> Lidl</button>', checked: false},
                 {id: 'kt1i7', text: '<b>16:00–22:00 CHECK-IN</b> — „Karizza Home”, Via Zappalà-Gemelli 4. Instrukcje zameldowania masz w apce Booking. <a href="https://maps.google.com/?q=Via+Zappal%C3%A0-Gemelli+4,+95121+Catania+CT" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-1 bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-location-arrow"></i> Apartament</a>', checked: false},
                 {id: 'kt1i8', text: 'Weź <b>gotówkę na taksę klimatyczną</b> — w Katanii płaci się ją zwykle na miejscu, poza rezerwacją Booking.', checked: false},
                 {id: 'kt1i9', text: 'Wieczorem: świąteczne iluminacje na <b>Via Etnea</b> i kolacja w starym mieście.', checked: false}
@@ -175,9 +178,10 @@ const KATANIA_SEED = {
             items: [
                 {id: 'kt10i1', text: '⚠️ <b>Check-out jest „do 10:00”, ale samolot startuje 10:05</b> — wychodzicie dużo wcześniej. Pobudka ok. <b>05:45</b>.', checked: false, sec: true},
                 {id: 'kt10i2', text: '<b>06:45 — wyjście z apartamentu.</b> <b>NAGRAJ WIDEO</b> całego mieszkania, wyrzuć śmieci, klucze według instrukcji gospodarza.', checked: false, sec: true},
-                {id: 'kt10i3', text: '<b>Transport na lotnisko</b> — zamówione taxi (~15 min, ok. 20–30€) albo Alibus z Catania Centrale (4€, kursuje też w święta od 04:40, ok. 15 min). Na lotnisku bądźcie <b>ok. 07:45</b>.', checked: false},
-                {id: 'kt10ryanair', text: '⚠️ <b>Boarding passy FR2727</b> w telefonie (rezerwacja B5MZJA)? Check-in otworzył się wczoraj o 10:05.', checked: false, checkin: true},
-                {id: 'kt10i4', text: 'Walizka do nadania? <b>Bag drop zamyka się o 09:05</b> (60 min przed odlotem). Tylko plecaki? Od razu na security.', checked: false},
+                {id: 'kt10inpost', text: '📦 <b>Walizka musi być odebrana najpóźniej 30.12 o 09:27.</b> Jeśli jeszcze jej nie macie, dziś jest już za późno. Powrót walizki InPostem potwierdźcie osobno: we Włoszech etykieta musi być <b>wydrukowana</b>.', checked: false, sec: true},
+                {id: 'kt10i3', text: '<b>Transport na lotnisko</b> — zamówione taxi albo Alibus z <b>Piazza Stesicoro</b> / Catania Centrale. Bilet Alibus <b>4€</b> w apce AMTS, skasowany przy wejściu. Kursuje też w święta od 04:40. Na lotnisku bądźcie <b>ok. 07:45</b>.', checked: false},
+                {id: 'kt10ryanair', text: '⚠️ <b>Boarding passy FR2727</b> w telefonie (rezerwacja B5MZJA)? Dawid <b>26E</b>, Gosia <b>26F</b>, tylne drzwi. Check-in otworzył się wczoraj o 10:05.', checked: false, checkin: true},
+                {id: 'kt10i4', text: 'Jeśli walizka leci z Wami: <b>bag drop zamyka się o 09:05</b>. Jeśli wraca InPostem i jest już nadana, od razu na kontrolę z plecakami.', checked: false},
                 {id: 'kt10i5', text: '<b>KONTROLA BEZPIECZEŃSTWA</b>: płyny 100ml w worku, elektronika i powerbank osobno. Pamiątki w płynie (wino, likiery) tylko w nadanej walizce!', checked: false, sec: true},
                 {id: 'kt10i6', text: '🇪🇺 Włochy → Polska = <b>Schengen</b>, bez kontroli granicznej. Dowód/paszport do linii i przy bramce.', checked: false},
                 {id: 'kt10i7', text: 'Tablica odlotów — <b>numer gate</b> pojawia się ~40–60 min przed odlotem. <b>Bramki zamykają się 09:35.</b>', checked: false},
@@ -191,7 +195,7 @@ const KATANIA_SEED = {
     foodSpots: [],
     journalEntries: [],
     cashStart: { dawid: 50, gosia: 50 },
-    planVersion: 1,
+    planVersion: 2,
     planDayMeta: {
         kt1: { outbound: '04:30 wyjazd · 07:10 lot', return: '09:40 przylot' },
         kt2: { outbound: '', return: '' },
@@ -240,11 +244,41 @@ registerTrip('katania', {
         departureAt: '2026-12-23T04:30:00',
         returnLabel: 'do Krakowa',
         seed: KATANIA_SEED,
+        inpost: {
+            sendFrom: '2026-12-10',
+            sendBy: '2026-12-20',
+            arrivalWindow: 'już w automacie',
+            pickupFrom: '2026-12-21',
+            pickupUntil: '30.12, 09:27',
+            pickupUntilDate: '2026-12-30',
+            pickupCity: 'Katanii',
+            returnDate: '2027-01-01',
+            returnPending: 'Powrót walizki InPostem nie jest jeszcze potwierdzony. Jeśli nadajecie ją z powrotem, etykieta musi być wydrukowana.',
+            transit: 'dostarczona',
+            holdNote: 'Termin z maila InPost: środa 30.12.2026, 09:27. Potem paczka wraca do nadawcy.',
+            maxSize: 'gabaryt Duża',
+            maxWeight: '25 kg',
+            defaultTrackingOut: '200000053638000967575119',
+            trackingOutLabel: 'Przesyłka tam (Polska → Katania)',
+            trackingBackLabel: 'Przesyłka powrotna (Katania → Polska)',
+            point: {
+                code: 'ITCAT037695F',
+                name: 'InPost Locker · Stazione di Servizio ENI',
+                address: 'Piazza Risorgimento, 95122 Katania',
+                hours: 'całą dobę, 7 dni w tygodniu',
+                walk: '~20 min pieszo od apartamentu przy Duomo · automat stoi na zewnątrz',
+                mapsQuery: 'Piazza+Risorgimento,+95122+Catania',
+                poiId: 'kat-inpost',
+                returnHint: 'Nadanie powrotne tylko z wydrukowaną etykietą.'
+            }
+        },
         preDepartureChecklist: [
-            'Check-in Ryanair zrobiony? Boarding passy FR2726 w telefonie (rezerwacja B5MZJA)',
+            'Check-in Ryanair zrobiony? Boarding passy FR2726 w telefonie (rezerwacja B5MZJA), miejsca 26E i 26F',
             'Wyjazd z domu 04:30 — bramki na lotnisku zamykają się 06:40, a w grudniu dochodzi odladzanie',
-            'Paszporty / dowody i EKUZ w podręcznym plecaku — nie w walizce!',
+            'Paszporty / dowody, EKUZ i polisa AXA 4585328846 w podręcznym plecaku',
             'Powerbank i płyny 100ml do kuwety — powerbank nie może jechać w nadanej walizce',
+            'Bilety Alibus w apce AMTS: po jednym na osobę, status ma być gotowy do skasowania',
+            'Mail InPost z QR i PIN-em zapisany w telefonie — walizka czeka do 30.12, 09:27',
             'Ciepłe rzeczy na Etnę spakowane? Czapka, rękawiczki, kurtka i porządne buty',
             'Check-in w Katanii dopiero 16:00–22:00 — ustal z gospodarzem, gdzie zostawić bagaże',
             'Kolacja sylwestrowa zarezerwowana? W Katanii 31.12 wchodzi się tylko z rezerwacją'
@@ -269,22 +303,123 @@ registerTrip('katania', {
             hostDefaultPhone: '',
             hostMessage: 'Buongiorno, siamo la prenotazione Booking per Karizza Home, Via Zappalà-Gemelli 4. '
         },
-        transportNotesDefault: 'Alibus lotnisko ↔ Centrale (4€) · pociągi Taormina / Syrakuzy — wpisz godziny',
-        insuranceNote: '23.12.2026–01.01.2027 · Europa — uzupełnij dane polisy na ten wyjazd',
+        transportNotesDefault: 'Alibus lotnisko ↔ Piazza Stesicoro (4€, apka AMTS) · pociągi Taormina / Syrakuzy — wpisz godziny',
+        insuranceNote: '23.12.2026–01.01.2027 · Europa · ochrona rozszerzona · 2 osoby · 156,60 PLN',
         insurance: {
-            provider: 'UNIQA',
-            policyNumber: '',
-            helpPhone: '+48225999185',
-            helpPhoneLabel: '+48 22 599 91 85',
-            smsPhone: '+48661001601',
-            smsLabel: '+48 661 001 601',
+            provider: 'AXA Assistance',
+            shortProvider: 'AXA',
+            helpLabel: 'AXA Pomoc 24h',
+            policyNumber: '4585328846',
+            helpPhone: '+48225759728',
+            helpPhoneLabel: '+48 22 575 97 28',
+            facts: [
+                { label: 'Okres ochrony', value: '23.12.2026 od 00:00 → 01.01.2027' },
+                { label: 'Liczba dni', value: '10' },
+                { label: 'Wariant', value: 'Rozszerzona ochrona' },
+                { label: 'Zakres terytorialny', value: 'Europa poza Polską' },
+                { label: 'Liczba osób', value: '2' },
+                { label: 'Składka', value: '156,60 zł · płatność jednorazowa' }
+            ],
+            insured: [
+                'Dawid Rek — ur. 29.04.1994 (też ubezpieczający)',
+                'Małgorzata Zięba — ur. 20.09.1993'
+            ],
+            coverage: [
+                { label: 'Koszty leczenia i assistance', value: '500 000 zł' },
+                { label: 'Następstwa nieszczęśliwych wypadków', value: '50 000 zł' },
+                { label: 'Bagaż', value: '3 000 zł' },
+                { label: 'Odpowiedzialność cywilna', value: '500 000 zł' }
+            ],
             warnings: [
-                'Polisy na ten wyjazd jeszcze nie ma. Przy kupnie sprawdź, czy wariant obejmuje <b>Etnę i zimowe wejście w terenie wysokogórskim</b> — podstawowe polisy potrafią to wyłączać.'
+                'Ochrona zaczyna się <b>23.12 o 00:00</b>, jeszcze przed wyjazdem z domu o 04:30. Powrót jest 01.01.',
+                'Przy lekarzu <b>najpierw dzwoń na +48 22 575 97 28</b> i podaj numer polisy 4585328846. W zagrożeniu życia najpierw 112.',
+                'Planowana Etna (Rifugio Sapienza ok. 1900 m, kolejka do ok. 2500 m) jest poniżej progu 3500 m dla zwykłego trekkingu w warunkach AXA. Wejście ze sprzętem specjalistycznym albo powyżej 3500 m to już sport wysokiego ryzyka.',
+                'Bagaż 3 000 zł dotyczy bagażu, który jedzie z Wami. Walizka w automacie InPost jest przesyłką — reklamację składasz w InPost.'
+            ],
+            images: [
+                { src: 'assets/polisa-axa-katania-1.jpg', alt: 'Polisa AXA 4585328846 — strona 1' },
+                { src: 'assets/polisa-axa-katania-2.jpg', alt: 'Polisa AXA 4585328846 — strona 2' }
             ]
         },
         cashNote: 'Odejmuje tylko wydatki <b>Gotówka</b> tej osoby z rozliczeń. Pamiętaj: bilet AST na Etnę (6,60€) kupujesz u kierowcy za gotówkę.',
         trainLinkNote: 'Wycieczki: Taormina, Syrakuzy, Acireale, Etna',
         features: { aptBus: false, falAlert: false, muvt: false },
+        baggageFallback: {
+            panelTitle: 'Plan B: walizka · Alibus · klucze',
+            intro: 'Walizka już jest w automacie na Piazza Risorgimento. Tu jest odbiór, dojazd Alibusem i meldunek, gdy coś pójdzie nie tak.',
+            parcelDelay: {
+                heading: 'Walizka jeszcze nieodebrana',
+                lead: 'Automat działa całą dobę. Odbiór najpóźniej <b>30.12 o 09:27</b>. Kod i QR są w mailu InPost.',
+                steps: [
+                    'Otwórz mail InPost i sprawdź, czy status nadal jest „gotowa do odbioru”.',
+                    'Idź albo jedź na <b>Piazza Risorgimento</b>, automat <b>ITCAT037695F</b> przy stacji ENI.',
+                    'Zeskanuj QR albo wpisz PIN z maila. Nie wpisuj kodu w tej apce.',
+                    'Jeśli automat nie otwiera skrytki, zadzwoń na infolinię InPost i podaj numer przesyłki z panelu powyżej.'
+                ],
+                essentials: [
+                    'Telefon z mailem InPost i naładowaną baterią',
+                    'Dokument, gdyby punkt wymagał potwierdzenia odbiorcy'
+                ],
+                shopsHeading: 'Zakupy przed świętami',
+                shopsNote: '<b>Lidl, Corso Sicilia 64</b> jest przy Piazza Stesicoro. 25 i 26 grudnia sklepy są zamknięte.',
+                shopPoiIds: ['kat-lidl', 'kat-inpost']
+            },
+            checkIn: {
+                heading: 'Check-in 16:00–22:00',
+                lead: 'Apartament <b>Karizza Home</b>, Via Zappalà-Gemelli 4. Szczegóły zameldowania są w aplikacji Booking.',
+                steps: [
+                    { title: 'Rano napisz godzinę', detail: 'Podaj, że lądujecie o 9:40 i będziecie przy mieszkaniu około 16:00. Skopiuj wiadomość poniżej.' },
+                    { title: 'Miej Booking pod ręką', detail: 'Rezerwacja jest potwierdzona. Instrukcje wejścia są w aplikacji Booking.' },
+                    { title: 'Przy Via Zappalà-Gemelli 4', detail: 'Napisz, że jesteście pod drzwiami. Zapytaj o klucze, Wi-Fi, śmieci i kontakt w razie awarii.' },
+                    { title: 'Check-out 01.01', detail: 'Oficjalnie do 10:00, ale samolot startuje o 10:05, więc wychodzicie około 06:45. Nagraj wideo mieszkania.' }
+                ],
+                bring: [
+                    'Dowód albo paszport',
+                    'Telefon z Bookingiem',
+                    'Gotówka na ewentualną taksę klimatyczną'
+                ],
+                messages: [
+                    {
+                        label: 'Wiadomość do gospodarza (IT)',
+                        text: 'Buongiorno, siamo Dawid e Małgorzata, prenotazione Booking per Karizza Home, Via Zappalà-Gemelli 4. Arriviamo a Catania verso le 10:30 e vorremmo fare il check-in alle 16:00. Grazie!'
+                    },
+                    {
+                        label: 'PL — co to znaczy',
+                        text: 'Dzień dobry, jesteśmy Dawid i Małgorzata, rezerwacja Booking Karizza Home, Via Zappalà-Gemelli 4. Przylatujemy do Katanii około 10:30 i chcemy zameldować się o 16:00. Dziękujemy!'
+                    },
+                    {
+                        label: 'Pod drzwiami (IT)',
+                        text: 'Buongiorno, siamo la prenotazione Booking per Via Zappalà-Gemelli 4. Siamo qui davanti all\'ingresso.'
+                    }
+                ]
+            },
+            phrasesHeading: 'Przy automacie InPost',
+            phrasesLead: 'Automat jest samoobsługowy. Te zdania przydadzą się, gdy trzeba zapytać obsługę stacji ENI.',
+            pickupPhrases: [
+                {
+                    label: 'Gdzie jest automat',
+                    pl: 'Dzień dobry, gdzie jest automat InPost?',
+                    it: 'Buongiorno, dov\'è il locker InPost, per favore?',
+                    en: 'Hello, where is the InPost locker, please?'
+                },
+                {
+                    label: 'Skrytka się nie otwiera',
+                    pl: 'Skrytka się nie otwiera. Mam kod z maila.',
+                    it: 'Il locker non si apre. Ho il codice nell\'email.',
+                    en: 'The locker will not open. I have the code in the email.'
+                }
+            ],
+            supportSteps: [
+                'Numer przesyłki jest w panelu InPost powyżej.',
+                'Infolinia InPost Włochy: <b>+39 02 3858 2894</b>, pon–sob 8:00–20:00.',
+                'Po 30.12, 09:27 paczka wraca do nadawcy — wtedy kontakt z InPost Polska.'
+            ]
+        },
+        bagOverrides: {
+            bag1: { name: 'Walizka InPost (już w Katanii)', icon: 'fa-box-open', color: 'text-amber-700' },
+            bag2: { name: 'Plecak Dawida (na pokład)' },
+            bag3: { name: 'Plecak Gosi (na pokład)' }
+        },
         bagSeedItems: {
             bagTemp: [],
             bag1: [

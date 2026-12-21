@@ -292,6 +292,8 @@ registerTrip('monopoli', {
         insuranceNote: '30.09–06.10.2026 · Europa · wariant Podstawowy · 2 osoby · 82,39 PLN',
         insurance: {
             provider: 'UNIQA TU S.A.',
+            shortProvider: 'UNIQA',
+            helpLabel: 'UNIQA Pomoc 24h',
             policyNumber: '4106154908',
             owuIndex: 'SPT/25/12/11',
             helpPhone: '+48225999185',
