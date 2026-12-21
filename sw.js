@@ -1,4 +1,4 @@
-const CACHE = 'bari-autopilot-v36';
+const CACHE = 'bari-autopilot-v37';
 const CDN_CACHE = 'bari-autopilot-cdn-v2';
 
 const BASE = (() => {

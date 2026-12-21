@@ -199,6 +199,7 @@ const KATANIA_SEED = {
     foodSpots: [],
     journalEntries: [],
     cashStart: { dawid: 50, gosia: 50 },
+    bagLayoutVersion: 1,
     planVersion: 3,
     planDayMeta: {
         kt1: { outbound: '04:30 wyjazd · 07:10 lot', return: '09:40 przylot' },
@@ -436,22 +437,32 @@ registerTrip('katania', {
             ]
         },
         bagOverrides: {
-            bag1: { name: 'Walizka InPost (już w Katanii)', icon: 'fa-box-open', color: 'text-amber-700' },
+            bag1: { name: 'Walizka InPost — to jest w środku', icon: 'fa-box-open', color: 'text-amber-700' },
             bag2: { name: 'Plecak Dawida (na pokład)' },
             bag3: { name: 'Plecak Gosi (na pokład)' }
         },
         bagSeedItems: {
             bagTemp: [],
             bag1: [
-                { id: 'kb1i1', text: 'Kurtka zimowa / puchówka', qty: 2, checked: false },
-                { id: 'kb1i2', text: 'Ciepłe buty (na Etnę — nieprzemakalne!)', qty: 2, checked: false },
-                { id: 'kb1i3', text: 'Wygodne buty na miasto', qty: 2, checked: false },
-                { id: 'kb1i4', text: 'Czapki, szaliki, rękawiczki', qty: 2, checked: false },
-                { id: 'kb1i5', text: 'Swetry / polary', qty: 4, checked: false },
-                { id: 'kb1i6', text: 'Termoaktywna bielizna na Etnę', qty: 2, checked: false },
-                { id: 'kb1i7', text: 'Piżamy', qty: 2, checked: false },
-                { id: 'kb1i8', text: 'Elegantszy strój na sylwestra', qty: 2, checked: false },
-                { id: 'kb1i9', text: 'Parasol / kurtka przeciwdeszczowa', qty: 1, checked: false }
+                { id: 'kb1n1', text: 'Kurtka czarna', qty: 1, checked: false },
+                { id: 'kb1n2', text: 'Kurtka beżowa', qty: 1, checked: false },
+                { id: 'kb1n3', text: 'Spodenki krótkie', qty: 1, checked: false },
+                { id: 'kb1n4', text: 'Majty Dawid', qty: 8, checked: false },
+                { id: 'kb1n5', text: 'Skarpety Dawid', qty: 7, checked: false },
+                { id: 'kb1n6', text: 'Spodnie długie', qty: 1, checked: false },
+                { id: 'kb1n7', text: 'Koszulki Dawid', qty: 7, checked: false },
+                { id: 'kb1n8', text: 'Ręczniki do włosów', qty: 1, checked: false },
+                { id: 'kb1n9', text: 'Ręcznik do mycia', qty: 2, checked: false },
+                { id: 'kb1n10', text: 'Klapki', qty: 1, checked: false },
+                { id: 'kb1n11', text: 'Majty Gosia', qty: 8, checked: false },
+                { id: 'kb1n12', text: 'Skarpetki Gosia', qty: 6, checked: false },
+                { id: 'kb1n13', text: 'Spodnie dres', qty: 1, checked: false },
+                { id: 'kb1n14', text: 'Bluza Imila różowy rękaw', qty: 1, checked: false },
+                { id: 'kb1n15', text: 'Sweter zimowy', qty: 1, checked: false },
+                { id: 'kb1n16', text: 'Top szary', qty: 1, checked: false },
+                { id: 'kb1n17', text: 'Shirt Gosia', qty: 2, checked: false },
+                { id: 'kb1n18', text: 'Spodnie dres Dawid', qty: 1, checked: false },
+                { id: 'kb1n19', text: 'Buty Dawid', qty: 1, checked: false }
             ],
             bag2: [
                 { id: 'kb2i1', text: 'Paszporty / Dowody', sec: true, pocket: true, qty: 1, checked: false },

@@ -1274,14 +1274,21 @@
             'mb3i1', 'mb3i2', 'mb3i3', 'mb3i4', 'mb3i5'
         ]);
 
+        const KATANIA_LEGACY_BAG_SEED_IDS = new Set([
+            'kb1i1', 'kb1i2', 'kb1i3', 'kb1i4', 'kb1i5', 'kb1i6', 'kb1i7', 'kb1i8', 'kb1i9'
+        ]);
+
         function ensureBagLayoutVersion() {
             const target = (TRIP.seed && TRIP.seed.bagLayoutVersion) || 0;
-            if (!target || TRIP.def.id !== 'monopoli') return false;
+            const legacyIds = TRIP.id === 'monopoli'
+                ? MONOPOLI_LEGACY_BAG_SEED_IDS
+                : (TRIP.id === 'katania' ? KATANIA_LEGACY_BAG_SEED_IDS : null);
+            if (!target || !legacyIds) return false;
             if (!state.bagLayoutVersion) state.bagLayoutVersion = 0;
             if (state.bagLayoutVersion >= target) return false;
             if (state.bagsData) {
                 state.bagsData.forEach(bag => {
-                    bag.items = (bag.items || []).filter(i => !MONOPOLI_LEGACY_BAG_SEED_IDS.has(i.id));
+                    bag.items = (bag.items || []).filter(i => !legacyIds.has(i.id));
                 });
             }
             state.bagLayoutVersion = target;
