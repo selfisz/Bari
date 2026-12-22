@@ -442,7 +442,20 @@ registerTrip('katania', {
             bag3: { name: 'Plecak Gosi (na pokład)' }
         },
         bagSeedItems: {
-            bagTemp: [],
+            bagTemp: [
+                { id: 'kmtemp-note', text: '📋 <b>Z Monopoli: rzeczy z list plecaków Dawida i Gosi.</b> Przenieś ręcznie to, co bierzecie do Katanii.', qty: 1, checked: false },
+                { id: 'kmtemp-d1', text: 'Paszporty / Dowody', sec: true, pocket: true, qty: 1, checked: false },
+                { id: 'kmtemp-d2', text: 'Portfel (Karty płatnicze, EKUZ)', sec: true, pocket: true, qty: 1, checked: false },
+                { id: 'kmtemp-d3', text: 'Powerbank (Musi być w podręcznym!)', sec: true, pocket: true, qty: 1, checked: false },
+                { id: 'kmtemp-d4', text: 'Majtki', qty: 6, checked: false },
+                { id: 'kmtemp-d5', text: 'Spodenki krótkie', qty: 3, checked: false },
+                { id: 'kmtemp-d6', text: 'Spodnie długie', qty: 1, checked: false },
+                { id: 'kmtemp-d7', text: 'Koszula', qty: 1, checked: false },
+                { id: 'kmtemp-d8', text: 'T-shirty', qty: 3, checked: false },
+                { id: 'kmtemp-d9', text: 'Kosmetyczka z płynami (work 100ml!)', sec: true, qty: 1, checked: false },
+                { id: 'kmtemp-g1', text: 'Okulary przeciwsłoneczne', qty: 1, checked: false },
+                { id: 'kmtemp-g2', text: 'Płyny/Błyszczyki Gosi (do worka 100ml!)', sec: true, qty: 1, checked: false }
+            ],
             bag1: [
                 { id: 'kb1n1', text: 'Kurtka czarna', qty: 1, checked: false },
                 { id: 'kb1n2', text: 'Kurtka beżowa', qty: 1, checked: false },
